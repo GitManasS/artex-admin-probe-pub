@@ -1,0 +1,37 @@
+name: admin-probe3
+on:
+  workflow_dispatch:
+  push:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: install
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: run
+        run: |
+          mkdir -p admin_probe3_results
+          PROBE_OUT=admin_probe3_results python3 admin_probe3.py 2>&1 | tee admin_probe3_results/run_log.txt
+      - name: commit
+        if: always()
+        run: |
+          git config user.name artex
+          git config user.email artex@local
+          git add admin_probe3_results || true
+          git commit -m "admin probe3 results" || true
+          git pull --rebase -X ours || true
+          git push || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admin_probe3_results
+          path: admin_probe3_results/
