@@ -2,8 +2,6 @@ Loading
 Welcome
 manas@infyulabs.com
 Enter your password
-Enter your password
-Enter your password
 Show password
 Next
 Forgot password?
