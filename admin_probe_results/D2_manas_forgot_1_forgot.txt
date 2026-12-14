@@ -1,13 +1,9 @@
 Loading
-Sign in
-Use your Google Account
-Email or phone
-Forgot email?
-Type the text you hear or see
-Not your computer? Use Guest mode to sign in privately. Learn more about using Guest mode
-Next
-Create account
+Couldn’t sign you in
+manas@infyulabs.com
+Contact your domain admin for help. Learn more
 English (United States)
 Help
 Privacy
 Terms
+Couldn’t sign you in
