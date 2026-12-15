@@ -1,0 +1,31 @@
+name: i23264-reach-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          mkdir -p i23264_out
+          OUT=i23264_out/reach_$(date -u +%Y%m%dT%H%M%SZ).txt
+          {
+            echo "PROBE_TS=$(date -u +%FT%TZ) RUNNER=$(hostname)"
+            for P in 22 8080 443 80; do
+              timeout 12 bash -c "cat < /dev/null > /dev/tcp/4.240.92.88/$P"; echo "tcp/$P rc=$?"
+            done
+            echo "=== HTTPS 443 headers ==="
+            curl -sS -m 20 -k -D - -o /dev/null https://4.240.92.88/ 2>&1 | head -20
+            echo "=== JENKINS 8080 ==="
+            curl -sS -m 20 -D - -o /dev/null http://4.240.92.88:8080/login 2>&1 | head -20
+          } 2>&1 | tee "$OUT"
+      - name: commit
+        run: |
+          git config user.name artex
+          git config user.email artex@local
+          git add i23264_out || true
+          git commit -m "i23264 reach probe" || true
+          git push || true
