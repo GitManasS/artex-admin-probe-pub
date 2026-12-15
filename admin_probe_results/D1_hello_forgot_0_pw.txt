@@ -1,12 +1,13 @@
 Loading
-Welcome
-hello@infyulabs.com
-Enter your password
-Show password
+Sign in
+Use your Google Account
+Email or phone
+Forgot email?
+Type the text you hear or see
+Not your computer? Use Guest mode to sign in privately. Learn more about using Guest mode
 Next
-Forgot password?
+Create account
 English (United States)
 Help
 Privacy
 Terms
-Welcome
