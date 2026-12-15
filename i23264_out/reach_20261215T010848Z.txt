@@ -1,0 +1,17 @@
+PROBE_TS=2026-12-15T01:08:48Z RUNNER=runnervm5g69j
+tcp/22 rc=124
+tcp/8080 rc=124
+tcp/443 rc=0
+tcp/80 rc=0
+=== HTTPS 443 headers ===
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 01:09:13 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET
+
+=== JENKINS 8080 ===
+curl: (28) Connection timed out after 20002 milliseconds
