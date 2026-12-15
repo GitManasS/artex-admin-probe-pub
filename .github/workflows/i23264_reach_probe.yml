@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
+          set +e
           mkdir -p i23264_out
           OUT=i23264_out/reach_$(date -u +%Y%m%dT%H%M%SZ).txt
           {
